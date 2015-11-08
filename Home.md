@@ -10,11 +10,11 @@ Architecture
 
 The library is architected in such a way that the classes/methods are almost identical on both FRC and FTC platforms. The library consists of three separate libraries: Trclib, Hallib and Ftclib.
 
-Trclib (Titan Robotics Club Library) contains objects that are platform independent. The code in this library is identical on both FRC and FTC.
+Trclib (Titan Robotics Club Library) contains classes that are platform independent. The code in this library is identical on both FRC and FTC.
 
-Hallib (Hardware Abstraction Layer Library) contains classes/methods that can be used by Trclib or the competition code directly. It provides same classes/methods to both FRC and FTC but the implementation is platform dependent (i.e. there is a Hallib for FRC and a different Hallib for FTC).
+Hallib (Hardware Abstraction Layer Library) contains classes that can be used by Trclib or by the competition code directly. It provides the same classes to both FRC and FTC but the implementation is platform dependent (i.e. there is a Hallib for FRC and a different Hallib for FTC).
 
-Ftclib contains FTC specific classes/methods. It should only be used by the FTC competition code. Since the code in Ftclib is FTC specific, it is guaranteed that code in Trclib will not use it. However, Hallib can use classes in Ftclib in rare occasions.
+Ftclib contains FTC specific classes. It should only be used by the FTC competition code. Since the code in Ftclib is FTC specific, it is guaranteed that code in Trclib will not use it. However, Hallib can use classes in Ftclib in rare occasions.
 
 Features
 
@@ -41,18 +41,18 @@ One of the major features of this library is the support of cooperative multi-ta
 
 FtcOpMode
 
-This class implements the cooperative multi-tasking scheduler. It extends LinearOpMode. Instead of extending OpMode or LinearOpMode, your opmode code should extend FtcOpMode. By extending FtcOpMode, your code must provide the following methods:
+This class implements the cooperative multi-tasking scheduler. It extends LinearOpMode. Instead of extending OpMode or LinearOpMode, your opmode code should extend FtcOpMode. By extending FtcOpMode, your code must implement the following methods:
     public void robotInit();
     public void startMode();
     public void stopMode();
     public void runPeriodic();
     public void runContinuous();
 
-robotInit() method will be called one time after the "Init" button on the Driver Station is pressed. Typically, this is where you create the various sensors, motors and subsystems. This is probably where you would do sensor calibration.
+robotInit() method will be called one time after the "Init" button on the Driver Station is pressed. Typically, this is where you create the various sensors, motors and subsystems. This is probably where you would do sensor calibration as well.
 
 startMode() method will be called one time after the "Play" button on the Driver Station is pressed. Typically, this is where you initialize the robot preparing for the start of competition. For example, you may want to move the servos to some starting positions although it could also be done in robotInit if you want to do it earlier.
 
-stopMode() method will be called one time after opModeIsActive() returns false. Typically, this is where you put code to stop the robot and turning things off.
+stopMode() method will be called one time after opModeIsActive() returns false. Typically, this is where you put code to stop the robot and turn things off.
 
 runPeriodic() method will be called periodically at an interval of approximately 20 msec. The 20 msec interval is not guaranteed because it depends on how long your code or other tasks are executing. This is where your main code should live.
 In TeleOp mode, your code should execute the following sequence for each subsystem:
@@ -60,10 +60,10 @@ In TeleOp mode, your code should execute the following sequence for each subsyst
     do some calculation and make some decisions
     perform some actions such as driving some motors or servos
 Note: You don't put code that read any gamepad buttons in the runPeriodic() method. Gamepad buttons are handled by the notification callback method gamepadButtonEvent().
-In Autonomous mode, you should break down your autonomous strategy into a sequence of action steps and use a state machine to execute each step. The state machine allows you to execute an action without waiting for its completion and then returns. Instead, you start the action. Set it up so that the completion of the action will signal an event which will advance the state machine to the next state automatically.
+In Autonomous mode, you should break down your autonomous strategy into a sequence of action steps and use a state machine to execute each step. The state machine allows you to execute an action without waiting for its completion and then return. Instead, you start the action. Set it up so that the completion of the action will signal an event which will advance the state machine to the next state automatically.
 
 runContinuous() method will be called periodically as fast as each Hardware cycle, typically at 10 msec interval. You should only put code in this method in the rare occasions that require higher frequency processing usually for increased accuracy.
 
-gamepadButtonEvent() method will be called whenever a gamepad button is pressed or released. This method will pass you the parameters specifying which gamepad, what button and whether it is a pressed or released event.
+gamepadButtonEvent() method will be called whenever a gamepad button is pressed or released. This method will pass you the parameters specifying which gamepad, what button and whether it is a pressed or released event. Typically, your opmode class extending FtcOpMode should implement the FtcGamepad.ButtonHandler interface which will provide the gamepadButtonEvent() method.
 
 ... to be continued ...
