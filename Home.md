@@ -55,11 +55,14 @@ startMode() method will be called one time after the "Play" button on the Driver
 stopMode() method will be called one time after opModeIsActive() returns false. Typically, this is where you put code to stop the robot and turn things off.
 
 runPeriodic() method will be called periodically at an interval of approximately 20 msec. The 20 msec interval is not guaranteed because it depends on how long your code or other tasks are executing. This is where your main code should live.
+
 In TeleOp mode, your code should execute the following sequence for each subsystem:
-    read gamepad analog inputs
-    do some calculation and make some decisions
-    perform some actions such as driving some motors or servos
+- read gamepad analog inputs
+- do some calculation and make some decisions
+- perform some actions such as driving some motors or servos
+
 Note: You don't put code that read any gamepad buttons in the runPeriodic() method. Gamepad buttons are handled by the notification callback method gamepadButtonEvent().
+
 In Autonomous mode, you should break down your autonomous strategy into a sequence of action steps and use a state machine to execute each step. The state machine allows you to execute an action without waiting for its completion and then return. Instead, you start the action. Set it up so that the completion of the action will signal an event which will advance the state machine to the next state automatically.
 
 runContinuous() method will be called periodically as fast as each Hardware cycle, typically at 10 msec interval. You should only put code in this method in the rare occasions that require higher frequency processing usually for increased accuracy.
