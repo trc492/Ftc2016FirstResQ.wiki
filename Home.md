@@ -42,11 +42,11 @@ One of the major features of this library is the support of cooperative multi-ta
 FtcOpMode
 
 This class implements the cooperative multi-tasking scheduler. It extends LinearOpMode. Instead of extending OpMode or LinearOpMode, your opmode code should extend FtcOpMode. By extending FtcOpMode, your code must implement the following methods:
-    public void robotInit();
-    public void startMode();
-    public void stopMode();
-    public void runPeriodic();
-    public void runContinuous();
+- public void robotInit();
+- public void startMode();
+- public void stopMode();
+- public void runPeriodic();
+- public void runContinuous();
 
 robotInit() method will be called one time after the "Init" button on the Driver Station is pressed. Typically, this is where you create the various sensors, motors and subsystems. This is probably where you would do sensor calibration as well.
 
